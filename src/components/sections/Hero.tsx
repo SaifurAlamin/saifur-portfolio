@@ -16,6 +16,13 @@ import {
 
 const technologies = ["React.js", "Next.js", "Node.js", "TypeScript"];
 
+const expertise = [
+    { icon: FiCode, name: "Frontend" },
+    { icon: FiLayers, name: "Backend" },
+    { icon: FiDatabase, name: "Database" },
+    { icon: FiTerminal, name: "Development Tools" },
+];
+
 export default function Hero() {
     const shouldReduceMotion = useReducedMotion();
 
@@ -64,7 +71,7 @@ export default function Hero() {
                         transition={{ duration: 0.65, delay: 0.1 }}
                         className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-accent"
                     >
-                        Hello, I&apos;m Saifur Rahman
+                        Building for the modern web
                     </motion.p>
 
                     <motion.h1
@@ -87,9 +94,11 @@ export default function Hero() {
                         transition={{ duration: 0.7, delay: 0.35 }}
                         className="mt-8 max-w-xl text-base leading-8 text-muted sm:text-lg"
                     >
-                        I&apos;m a Full Stack Developer specializing in React, Next.js
-                        and Node.js. I build modern web applications, scalable
-                        business solutions and intuitive digital experiences.
+                        I develop modern web applications and business-focused
+                        solutions, combining intuitive frontend experiences with
+                        reliable backend functionality. From interactive interfaces
+                        to API-driven systems, I focus on building software that
+                        is practical, maintainable and user-friendly.
                     </motion.p>
 
                     {/* Technology chips */}
@@ -171,7 +180,11 @@ export default function Hero() {
 
                 {/* Right visual */}
                 <motion.div
-                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92, x: 30 }}
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0, scale: 0.92, x: 30 }
+                    }
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
                     className="relative mx-auto w-full max-w-[510px]"
@@ -180,7 +193,11 @@ export default function Hero() {
 
                     <motion.div
                         animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
-                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{
+                            duration: 6,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
                         className="relative rounded-3xl border border-border bg-surface/75 p-4 shadow-2xl shadow-blue-950/10 backdrop-blur-2xl sm:p-6"
                     >
                         {/* Window header */}
@@ -198,7 +215,7 @@ export default function Hero() {
                             <FiTerminal className="text-muted" />
                         </div>
 
-                        {/* Code inspired visual */}
+                        {/* Code visual */}
                         <div className="space-y-5 py-7 font-mono text-xs leading-7 sm:text-sm">
                             <div>
                                 <p className="text-muted">
@@ -209,19 +226,27 @@ export default function Hero() {
                                 <div className="pl-5">
                                     <p>
                                         <span className="text-sky-500">name</span>:{" "}
-                                        <span className="text-emerald-500">&quot;Saifur Rahman&quot;</span>,
+                                        <span className="text-emerald-500">
+                                            &quot;Saifur Rahman&quot;
+                                        </span>,
                                     </p>
                                     <p>
                                         <span className="text-sky-500">role</span>:{" "}
-                                        <span className="text-emerald-500">&quot;Full Stack Developer&quot;</span>,
+                                        <span className="text-emerald-500">
+                                            &quot;Full Stack Developer&quot;
+                                        </span>,
                                     </p>
                                     <p>
                                         <span className="text-sky-500">focus</span>:{" "}
-                                        <span className="text-emerald-500">&quot;Building for the web&quot;</span>,
+                                        <span className="text-emerald-500">
+                                            &quot;Business Applications&quot;
+                                        </span>,
                                     </p>
                                     <p>
-                                        <span className="text-sky-500">mindset</span>:{" "}
-                                        <span className="text-emerald-500">&quot;Always learning&quot;</span>
+                                        <span className="text-sky-500">approach</span>:{" "}
+                                        <span className="text-emerald-500">
+                                            &quot;Build. Improve. Deliver.&quot;
+                                        </span>
                                     </p>
                                 </div>
 
@@ -231,22 +256,21 @@ export default function Hero() {
                             <div className="rounded-xl border border-border bg-background p-4">
                                 <div className="mb-3 flex items-center gap-2 text-muted">
                                     <FiCode />
-                                    <span className="text-[11px]">Core expertise</span>
+                                    <span className="text-[11px]">
+                                        Development areas
+                                    </span>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-3">
-                                    {[
-                                        { icon: FiCode, name: "Frontend" },
-                                        { icon: FiLayers, name: "Backend" },
-                                        { icon: FiDatabase, name: "Database" },
-                                        { icon: FiTerminal, name: "DevOps" },
-                                    ].map(({ icon: Icon, name }) => (
+                                    {expertise.map(({ icon: Icon, name }) => (
                                         <div
                                             key={name}
                                             className="flex items-center gap-2 rounded-lg border border-border p-3"
                                         >
                                             <Icon className="text-accent" size={16} />
-                                            <span className="text-xs font-medium">{name}</span>
+                                            <span className="text-xs font-medium">
+                                                {name}
+                                            </span>
                                         </div>
                                     ))}
                                 </div>
@@ -254,7 +278,9 @@ export default function Hero() {
 
                             <p className="text-muted">
                                 <span className="text-purple-500">return</span>{" "}
-                                <span className="text-emerald-500">&quot;Let&apos;s build something great.&quot;</span>;
+                                <span className="text-emerald-500">
+                                    &quot;Let&apos;s build something great.&quot;
+                                </span>;
                             </p>
                         </div>
                     </motion.div>
@@ -262,20 +288,30 @@ export default function Hero() {
                     {/* Floating badge */}
                     <motion.div
                         animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{
+                            duration: 4,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
                         className="absolute -right-3 top-16 rounded-2xl border border-border bg-surface p-4 shadow-xl sm:-right-8"
                     >
                         <FiCode className="mb-2 text-2xl text-accent" />
                         <p className="text-xs font-bold">Clean Code</p>
-                        <p className="text-[10px] text-muted">Built with purpose</p>
+                        <p className="text-[10px] text-muted">
+                            Built with purpose
+                        </p>
                     </motion.div>
 
                     <motion.div
                         animate={shouldReduceMotion ? undefined : { y: [0, -7, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{
+                            duration: 5,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
                         className="absolute -bottom-7 -left-3 rounded-2xl border border-border bg-surface px-5 py-4 shadow-xl sm:-left-8"
                     >
-                        <p className="text-xs text-muted">Developer mindset</p>
+                        <p className="text-xs text-muted">Development approach</p>
                         <p className="mt-1 text-sm font-bold text-accent">
                             Learn · Build · Improve
                         </p>

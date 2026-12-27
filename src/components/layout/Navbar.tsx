@@ -14,6 +14,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 const navLinks = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
