@@ -32,9 +32,7 @@ export default function Hero() {
             {/* Ambient background */}
             <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                 <div className="hero-grid absolute inset-0 opacity-40" />
-
                 <div className="absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-blue-500/10 blur-[120px]" />
-
                 <div className="absolute -bottom-40 -left-40 h-[420px] w-[420px] rounded-full bg-indigo-500/10 blur-[120px]" />
             </div>
 
@@ -66,7 +64,7 @@ export default function Hero() {
                         transition={{ duration: 0.65, delay: 0.1 }}
                         className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-accent"
                     >
-                        Hello, I'm Saifur Rahman
+                        Hello, I&apos;m Saifur Rahman
                     </motion.p>
 
                     <motion.h1
@@ -89,7 +87,7 @@ export default function Hero() {
                         transition={{ duration: 0.7, delay: 0.35 }}
                         className="mt-8 max-w-xl text-base leading-8 text-muted sm:text-lg"
                     >
-                        I'm a Full Stack Developer specializing in React, Next.js
+                        I&apos;m a Full Stack Developer specializing in React, Next.js
                         and Node.js. I build modern web applications, scalable
                         business solutions and intuitive digital experiences.
                     </motion.p>
@@ -132,7 +130,7 @@ export default function Hero() {
                             href="#contact"
                             className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold transition-all duration-300 hover:border-accent hover:text-accent"
                         >
-                            Let's Talk
+                            Let&apos;s Talk
                             <FiArrowDownRight />
                         </Link>
                     </motion.div>
@@ -211,19 +209,19 @@ export default function Hero() {
                                 <div className="pl-5">
                                     <p>
                                         <span className="text-sky-500">name</span>:{" "}
-                                        <span className="text-emerald-500">"Saifur Rahman"</span>,
+                                        <span className="text-emerald-500">&quot;Saifur Rahman&quot;</span>,
                                     </p>
                                     <p>
                                         <span className="text-sky-500">role</span>:{" "}
-                                        <span className="text-emerald-500">"Full Stack Developer"</span>,
+                                        <span className="text-emerald-500">&quot;Full Stack Developer&quot;</span>,
                                     </p>
                                     <p>
                                         <span className="text-sky-500">focus</span>:{" "}
-                                        <span className="text-emerald-500">"Building for the web"</span>,
+                                        <span className="text-emerald-500">&quot;Building for the web&quot;</span>,
                                     </p>
                                     <p>
                                         <span className="text-sky-500">mindset</span>:{" "}
-                                        <span className="text-emerald-500">"Always learning"</span>
+                                        <span className="text-emerald-500">&quot;Always learning&quot;</span>
                                     </p>
                                 </div>
 
@@ -256,7 +254,7 @@ export default function Hero() {
 
                             <p className="text-muted">
                                 <span className="text-purple-500">return</span>{" "}
-                                <span className="text-emerald-500">"Let's build something great."</span>;
+                                <span className="text-emerald-500">&quot;Let&apos;s build something great.&quot;</span>;
                             </p>
                         </div>
                     </motion.div>

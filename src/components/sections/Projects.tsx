@@ -150,7 +150,7 @@ export default function Projects() {
 
                         <p className="max-w-md text-base leading-8 text-muted">
                             A selection of web applications and digital experiences
-                            I've worked on across different domains.
+                            I&apos;ve worked on across different domains.
                         </p>
                     </div>
                 </motion.div>

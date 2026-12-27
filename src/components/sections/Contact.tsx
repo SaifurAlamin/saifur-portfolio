@@ -62,13 +62,13 @@ export default function Contact() {
 
                     <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-muted sm:text-lg">
                         Whether you have an exciting project, a development
-                        opportunity or simply want to connect, I'd be happy to
+                        opportunity or simply want to connect, I&apos;d be happy to
                         hear from you.
                     </p>
 
                     <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
                         <a
-                            href={`mailto:${EMAIL}?subject=Let's%20Connect`}
+                            href={`mailto:${EMAIL}?subject=Let&apos;s%20Connect`}
                             className="group inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                         >
                             <FiMail size={18} />

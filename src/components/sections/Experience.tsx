@@ -3,7 +3,6 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import {
-    FiBriefcase,
     FiCode,
     FiServer,
     FiArrowUpRight,

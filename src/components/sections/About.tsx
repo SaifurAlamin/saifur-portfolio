@@ -111,12 +111,12 @@ export default function About() {
                         </span>
 
                         <h3 className="mb-5 text-2xl font-bold sm:text-3xl">
-                            Hi, I'm Saifur Rahman.
+                            Hi, I&apos;m Saifur Rahman.
                         </h3>
 
                         <div className="space-y-5 text-sm leading-8 text-muted sm:text-base">
                             <p>
-                                I'm a Full Stack Developer passionate about creating
+                                I&apos;m a Full Stack Developer passionate about creating
                                 modern web applications that solve real-world problems.
                                 My work primarily focuses on React.js, Next.js and
                                 Node.js.
