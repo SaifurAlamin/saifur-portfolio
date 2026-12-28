@@ -12,6 +12,7 @@ import {
     FiTerminal,
     FiLayers,
     FiDatabase,
+    FiDownload,
 } from "react-icons/fi";
 
 const technologies = ["React.js", "Next.js", "Node.js", "TypeScript"];
@@ -120,6 +121,7 @@ export default function Hero() {
                     </motion.div>
 
                     {/* CTA */}
+                    {/* CTA */}
                     <motion.div
                         variants={reveal}
                         initial="hidden"
@@ -137,12 +139,22 @@ export default function Hero() {
 
                         <Link
                             href="#contact"
-                            className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold transition-all duration-300 hover:border-accent hover:text-accent"
+                            className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent"
                         >
                             Let&apos;s Talk
                             <FiArrowDownRight />
                         </Link>
+
+                        <a
+                            href="/resume.pdf"
+                            download="Saifur_Rahman_Mazumdar_CV.pdf"
+                            className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
+                        >
+                            <FiDownload size={16} />
+                            Download CV
+                        </a>
                     </motion.div>
+
 
                     {/* Social links */}
                     <motion.div

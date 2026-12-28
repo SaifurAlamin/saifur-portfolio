@@ -1,18 +1,55 @@
 
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import {
     FiArrowUpRight,
+    FiChevronLeft,
+    FiChevronRight,
     FiExternalLink,
+    FiEye,
     FiGithub,
     FiLayers,
+    FiX,
 } from "react-icons/fi";
 
-const projects = [
+interface Project {
+    number: string;
+    title: string;
+    category: string;
+    description: string;
+    stack: string[];
+    live: string;
+    github: string;
+    visual: string;
+    featured: boolean;
+    images: string[];
+}
+
+const projects: Project[] = [
     {
         number: "01",
+        title: "AI Invoice SaaS",
+        category: "AI Integration",
+        description:
+            "Worked on debugging and integration of an AI-powered invoicing application, including prompt-based invoice generation, API integration, invoice creation, and data persistence workflows.",
+        stack: ["Next.js", "React", "Node.js", "MongoDB", "Gemini API"],
+        live: "",
+        github: "",
+        visual: "invoice",
+        featured: true,
+        images: [
+            "/images/projects/ai-invoice/1.webp",
+            "/images/projects/ai-invoice/2.webp",
+            "/images/projects/ai-invoice/3.webp",
+            "/images/projects/ai-invoice/4.webp",
+        ],
+    },
+    {
+        number: "02",
         title: "Power Sixers",
         category: "Corporate Website",
         description:
@@ -21,10 +58,34 @@ const projects = [
         live: "https://powersixers.com",
         github: "",
         visual: "power",
-        featured: true,
+        featured: false,
+        images: [
+            "/images/projects/power-sixers/1.webp",
+            "/images/projects/power-sixers/2.webp",
+            "/images/projects/power-sixers/3.webp",
+            "/images/projects/power-sixers/4.webp",
+        ],
     },
     {
-        number: "02",
+        number: "03",
+        title: "Shop Management System",
+        category: "Business Application",
+        description:
+            "An inventory and POS management application focused on simplifying everyday shop operations and business workflows.",
+        stack: ["React", "Node.js", "Express.js", "MySQL"],
+        live: "https://shop-manager-client.netlify.app/",
+        github: "",
+        visual: "management",
+        featured: false,
+        images: [
+            "/images/projects/shop-management/1.webp",
+            "/images/projects/shop-management/2.webp",
+            "/images/projects/shop-management/3.webp",
+            "/images/projects/shop-management/4.webp",
+        ],
+    },
+    {
+        number: "04",
         title: "Meghbari",
         category: "Real Estate Website",
         description:
@@ -34,9 +95,15 @@ const projects = [
         github: "",
         visual: "meghbari",
         featured: false,
+        images: [
+            "/images/projects/meghbari/1.webp",
+            "/images/projects/meghbari/2.webp",
+            "/images/projects/meghbari/3.webp",
+            "/images/projects/meghbari/4.webp",
+        ],
     },
     {
-        number: "03",
+        number: "05",
         title: "Shop Arena",
         category: "E-commerce",
         description:
@@ -46,30 +113,12 @@ const projects = [
         github: "",
         visual: "shop",
         featured: false,
-    },
-    {
-        number: "04",
-        title: "Shop Management System",
-        category: "Business Application",
-        description:
-            "An inventory and POS management application focused on simplifying everyday shop operations and business workflows.",
-        stack: ["React", "Node.js", "Express.js", "MySQL"],
-        live: "",
-        github: "",
-        visual: "management",
-        featured: false,
-    },
-    {
-        number: "05",
-        title: "AI Invoice SaaS",
-        category: "AI Integration",
-        description:
-            "Worked on debugging and integration of an AI-powered invoicing application, including prompt-based invoice generation and persistence workflows.",
-        stack: ["Next.js", "React", "Node.js", "MongoDB", "Gemini API"],
-        live: "",
-        github: "",
-        visual: "invoice",
-        featured: false,
+        images: [
+            "/images/projects/shop-arena/1.webp",
+            "/images/projects/shop-arena/2.webp",
+            "/images/projects/shop-arena/3.webp",
+            "/images/projects/shop-arena/4.webp",
+        ],
     },
 ];
 
@@ -82,33 +131,44 @@ const visualStyles: Record<string, string> = {
 };
 
 function ProjectVisual({
-    visual,
-    number,
+    project,
+    imageSrc,
 }: {
-    visual: string;
-    number: string;
+    project: Project;
+    imageSrc?: string;
 }) {
+    const [imageFailed, setImageFailed] = useState(false);
+
+    if (imageSrc && !imageFailed) {
+        return (
+            <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-950">
+                <Image
+                    src={imageSrc}
+                    alt={`${project.title} preview`}
+                    fill
+                    onError={() => setImageFailed(true)}
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                />
+            </div>
+        );
+    }
+
     return (
         <div
-            className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${visualStyles[visual]}`}
+            className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${visualStyles[project.visual]}`}
         >
             <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.2)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.2)_1px,transparent_1px)] [background-size:30px_30px]" />
 
-            <div className="relative text-center text-white">
+            <div className="relative text-center text-white transition-transform duration-500 group-hover:scale-105">
                 <FiLayers className="mx-auto mb-4 text-5xl opacity-80" />
+
                 <p className="text-xs font-semibold uppercase tracking-[0.35em] opacity-70">
-                    Project {number}
+                    Project {project.number}
                 </p>
+
                 <p className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                    {visual === "power"
-                        ? "POWER SIXERS"
-                        : visual === "meghbari"
-                            ? "MEGHBARI"
-                            : visual === "shop"
-                                ? "SHOP ARENA"
-                                : visual === "management"
-                                    ? "SHOP MANAGEMENT"
-                                    : "AI INVOICE"}
+                    {project.title.toUpperCase()}
                 </p>
             </div>
 
@@ -122,6 +182,37 @@ function ProjectVisual({
 export default function Projects() {
     const shouldReduceMotion = useReducedMotion();
 
+    const [selectedProject, setSelectedProject] =
+        useState<Project | null>(null);
+
+    const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+    const openModal = (project: Project) => {
+        setSelectedProject(project);
+        setActiveImageIndex(0);
+    };
+
+    const closeModal = () => {
+        setSelectedProject(null);
+        setActiveImageIndex(0);
+    };
+
+    const handleNext = () => {
+        if (!selectedProject || selectedProject.images.length === 0) return;
+
+        setActiveImageIndex((prev) =>
+            prev === selectedProject.images.length - 1 ? 0 : prev + 1
+        );
+    };
+
+    const handlePrev = () => {
+        if (!selectedProject || selectedProject.images.length === 0) return;
+
+        setActiveImageIndex((prev) =>
+            prev === 0 ? selectedProject.images.length - 1 : prev - 1
+        );
+    };
+
     return (
         <section
             id="projects"
@@ -132,7 +223,10 @@ export default function Projects() {
             <div className="mx-auto max-w-7xl">
                 {/* Heading */}
                 <motion.div
-                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 25 }}
+                    initial={{
+                        opacity: 0,
+                        y: shouldReduceMotion ? 0 : 25,
+                    }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
@@ -145,12 +239,15 @@ export default function Projects() {
                     <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                         <h2 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
                             Projects that bring
-                            <span className="hero-gradient-text"> ideas to life.</span>
+                            <span className="hero-gradient-text">
+                                {" "}ideas to life.
+                            </span>
                         </h2>
 
                         <p className="max-w-md text-base leading-8 text-muted">
-                            A selection of web applications and digital experiences
-                            I&apos;ve worked on across different domains.
+                            A selection of web applications and digital
+                            experiences I&apos;ve worked on across different
+                            domains.
                         </p>
                     </div>
                 </motion.div>
@@ -173,41 +270,72 @@ export default function Projects() {
                             className={`group rounded-3xl border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-2 hover:border-accent/50 hover:shadow-2xl hover:shadow-blue-950/5 sm:p-6 ${project.featured ? "md:col-span-2" : ""
                                 }`}
                         >
-                            <div className="relative">
+                            {/* Project visual */}
+                            <div
+                                onClick={() => openModal(project)}
+                                className="relative cursor-pointer"
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        openModal(project);
+                                    }
+                                }}
+                                aria-label={`View ${project.title} images`}
+                            >
                                 <ProjectVisual
-                                    visual={project.visual}
-                                    number={project.number}
+                                    project={project}
+                                    imageSrc={project.images[0]}
                                 />
 
-                                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
                                     {project.category}
                                 </span>
+
+                                {project.images.length > 1 && (
+                                    <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                                        {project.images.length} Photos
+                                    </span>
+                                )}
 
                                 {project.live && (
                                     <Link
                                         href={project.live}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
                                         aria-label={`Open ${project.title} live website`}
-                                        className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-900 transition-transform duration-300 hover:scale-110"
+                                        className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-transform duration-300 hover:scale-110"
                                     >
                                         <FiExternalLink size={19} />
                                     </Link>
                                 )}
                             </div>
 
+                            {/* Project information */}
                             <div className="px-2 pb-2 pt-7">
                                 <div className="flex items-start justify-between gap-4">
                                     <div>
                                         <p className="mb-2 text-xs font-semibold tracking-widest text-accent">
                                             {project.number} / 05
                                         </p>
-                                        <h3 className="text-2xl font-bold tracking-tight">
+
+                                        <h3
+                                            onClick={() => openModal(project)}
+                                            className="cursor-pointer text-2xl font-bold tracking-tight transition-colors hover:text-accent"
+                                        >
                                             {project.title}
                                         </h3>
                                     </div>
 
-                                    <FiArrowUpRight className="mt-1 shrink-0 text-xl text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
+                                    <button
+                                        onClick={() => openModal(project)}
+                                        aria-label={`View ${project.title} details`}
+                                        className="mt-1 shrink-0 rounded-full p-1 text-xl text-muted transition-all duration-300 hover:bg-background group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
+                                    >
+                                        <FiArrowUpRight />
+                                    </button>
                                 </div>
 
                                 <p className="mt-4 max-w-2xl text-sm leading-8 text-muted">
@@ -225,21 +353,32 @@ export default function Projects() {
                                     ))}
                                 </div>
 
-                                <div className="mt-7 flex items-center gap-5 border-t border-border pt-5">
-                                    {project.live ? (
-                                        <Link
-                                            href={project.live}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-accent"
+                                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                                    <div className="flex flex-wrap items-center gap-5">
+                                        <button
+                                            onClick={() => openModal(project)}
+                                            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-accent"
                                         >
-                                            Live Preview <FiArrowUpRight />
-                                        </Link>
-                                    ) : (
-                                        <span className="text-xs text-muted">
-                                            Private / Not publicly available
-                                        </span>
-                                    )}
+                                            <FiEye size={16} />
+                                            View Details
+                                        </button>
+
+                                        {project.live ? (
+                                            <Link
+                                                href={project.live}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-accent"
+                                            >
+                                                Live Preview
+                                                <FiArrowUpRight />
+                                            </Link>
+                                        ) : (
+                                            <span className="text-xs text-muted">
+                                                Private / Client Work
+                                            </span>
+                                        )}
+                                    </div>
 
                                     {project.github && (
                                         <Link
@@ -248,7 +387,8 @@ export default function Projects() {
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-accent"
                                         >
-                                            <FiGithub /> Source Code
+                                            <FiGithub />
+                                            Source Code
                                         </Link>
                                     )}
                                 </div>
@@ -258,10 +398,165 @@ export default function Projects() {
                 </div>
 
                 <p className="mt-10 text-center text-xs leading-6 text-muted">
-                    Some projects are private or client-owned. Public source code is
-                    shared only where available and permitted.
+                    Some projects are private or client-owned. Public source
+                    code is shared only where available and permitted.
                 </p>
             </div>
+
+            {/* Project Gallery Modal */}
+            <AnimatePresence>
+                {selectedProject && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={closeModal}
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
+                    >
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                scale: 0.95,
+                                y: 20,
+                            }}
+                            animate={{
+                                opacity: 1,
+                                scale: 1,
+                                y: 0,
+                            }}
+                            exit={{
+                                opacity: 0,
+                                scale: 0.95,
+                                y: 20,
+                            }}
+                            transition={{ duration: 0.25 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-border bg-surface p-5 shadow-2xl sm:p-8"
+                        >
+                            {/* Close button */}
+                            <button
+                                onClick={closeModal}
+                                aria-label="Close modal"
+                                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-accent hover:text-accent"
+                            >
+                                <FiX size={20} />
+                            </button>
+
+                            {/* Modal header */}
+                            <div className="mb-6 pr-12">
+                                <span className="text-xs font-semibold uppercase tracking-widest text-accent">
+                                    {selectedProject.category} •{" "}
+                                    {selectedProject.number} / 05
+                                </span>
+
+                                <h3 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+                                    {selectedProject.title}
+                                </h3>
+                            </div>
+
+                            {/* Image slider */}
+                            <div className="relative">
+                                <ProjectVisual
+                                    key={`${selectedProject.title}-${activeImageIndex}`}
+                                    project={selectedProject}
+                                    imageSrc={
+                                        selectedProject.images[activeImageIndex]
+                                    }
+                                />
+
+                                {selectedProject.images.length > 1 && (
+                                    <>
+                                        <button
+                                            onClick={handlePrev}
+                                            aria-label="Previous image"
+                                            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition hover:bg-black/80"
+                                        >
+                                            <FiChevronLeft size={22} />
+                                        </button>
+
+                                        <button
+                                            onClick={handleNext}
+                                            aria-label="Next image"
+                                            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition hover:bg-black/80"
+                                        >
+                                            <FiChevronRight size={22} />
+                                        </button>
+                                    </>
+                                )}
+                            </div>
+
+                            {/* Thumbnails */}
+                            {selectedProject.images.length > 1 && (
+                                <div className="mt-4 grid grid-cols-4 gap-3">
+                                    {selectedProject.images.map((img, idx) => (
+                                        <button
+                                            key={img}
+                                            onClick={() =>
+                                                setActiveImageIndex(idx)
+                                            }
+                                            className={`relative aspect-[16/10] overflow-hidden rounded-xl border-2 bg-slate-950 transition ${activeImageIndex === idx
+                                                    ? "border-accent opacity-100"
+                                                    : "border-transparent opacity-60 hover:opacity-100"
+                                                }`}
+                                        >
+                                            <Image
+                                                src={img}
+                                                alt={`${selectedProject.title} screenshot ${idx + 1}`}
+                                                fill
+                                                className="object-contain"
+                                                sizes="(max-width: 768px) 25vw, 180px"
+                                            />
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Details */}
+                            <p className="mt-6 text-sm leading-8 text-muted sm:text-base">
+                                {selectedProject.description}
+                            </p>
+
+                            <div className="mt-6 flex flex-wrap gap-2">
+                                {selectedProject.stack.map((tech) => (
+                                    <span
+                                        key={tech}
+                                        className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-muted"
+                                    >
+                                        {tech}
+                                    </span>
+                                ))}
+                            </div>
+
+                            {/* Modal actions */}
+                            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+                                {selectedProject.live && (
+                                    <Link
+                                        href={selectedProject.live}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                                    >
+                                        Live Preview
+                                        <FiExternalLink size={16} />
+                                    </Link>
+                                )}
+
+                                {selectedProject.github && (
+                                    <Link
+                                        href={selectedProject.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+                                    >
+                                        <FiGithub size={16} />
+                                        Source Code
+                                    </Link>
+                                )}
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 }

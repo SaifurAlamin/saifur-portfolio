@@ -8,13 +8,13 @@ import {
     FiMenu,
     FiX,
     FiArrowUpRight,
+    FiDownload,
 } from "react-icons/fi";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
@@ -31,16 +31,21 @@ export default function Navbar() {
             className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl"
         >
             <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+
+                {/* Logo */}
                 <Link
                     href="#home"
                     onClick={() => setMenuOpen(false)}
-                    className="text-2xl font-bold tracking-tight"
+                    className="group inline-flex items-center gap-1.5 font-mono text-xl font-bold tracking-tight sm:text-2xl"
                 >
-                    SAIFUR<span className="text-accent">.</span>
+                    <span className="text-accent transition-transform duration-300 group-hover:-translate-x-0.5">
+                        &lt;/&gt;
+                    </span>
+                    <span className="font-sans tracking-tight">SAIFUR</span>
                 </Link>
 
                 {/* Desktop navigation */}
-                <div className="hidden items-center gap-8 md:flex">
+                <div className="hidden items-center gap-7 md:flex">
                     {navLinks.map((link) => (
                         <Link
                             key={link.href}
@@ -50,8 +55,19 @@ export default function Navbar() {
                             {link.label}
                         </Link>
                     ))}
+
+                    {/* Resume */}
+                    <a
+                        href="/resume.pdf"
+                        download="Saifur_Rahman_Mazumdar_CV.pdf"
+                        className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-4 py-2 text-sm font-semibold text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white"
+                    >
+                        Resume
+                        <FiDownload size={15} />
+                    </a>
                 </div>
 
+                {/* Right actions */}
                 <div className="flex items-center gap-3">
                     <ThemeToggle />
 
@@ -78,6 +94,7 @@ export default function Navbar() {
                         className="overflow-hidden border-t border-border bg-background md:hidden"
                     >
                         <div className="mx-auto flex max-w-7xl flex-col px-5 py-5">
+
                             {navLinks.map((link, index) => (
                                 <motion.div
                                     key={link.href}
@@ -95,6 +112,17 @@ export default function Navbar() {
                                     </Link>
                                 </motion.div>
                             ))}
+
+                            {/* Mobile Resume */}
+                            <a
+                                href="/resume.pdf"
+                                download="Saifur_Rahman_Mazumdar_CV.pdf"
+                                onClick={() => setMenuOpen(false)}
+                                className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                            >
+                                <FiDownload size={17} />
+                                Download Resume
+                            </a>
                         </div>
                     </motion.div>
                 )}

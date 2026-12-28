@@ -8,8 +8,9 @@ export default function Footer() {
     return (
         <footer className="border-t border-border bg-background px-5 py-8 lg:px-8">
             <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
-                <Link href="#home" className="text-2xl font-bold tracking-tight">
-                    SAIFUR<span className="text-accent">.</span>
+                <Link href="#home" className="inline-flex items-center gap-1.5 text-2xl font-bold tracking-tight">
+                    <span className="font-mono text-accent">&lt;/&gt;</span>
+                    <span>SAIFUR</span>
                 </Link>
 
                 <p className="text-center text-xs text-muted">
