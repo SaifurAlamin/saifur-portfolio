@@ -68,7 +68,7 @@ export default function Contact() {
 
                     <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
                         <a
-                            href={`mailto:${EMAIL}?subject=Let&apos;s%20Connect`}
+                            href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's Connect")}`}
                             className="group inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                         >
                             <FiMail size={18} />
@@ -77,6 +77,7 @@ export default function Contact() {
                         </a>
 
                         <button
+                            type="button"
                             onClick={copyEmail}
                             className="inline-flex items-center justify-center gap-3 rounded-full border border-border px-8 py-4 text-sm font-semibold transition-all duration-300 hover:border-accent hover:text-accent"
                         >

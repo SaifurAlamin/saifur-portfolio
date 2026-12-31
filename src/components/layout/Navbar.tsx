@@ -41,10 +41,12 @@ export default function Navbar() {
                     <span className="text-accent transition-transform duration-300 group-hover:-translate-x-0.5">
                         &lt;/&gt;
                     </span>
-                    <span className="font-sans tracking-tight">SAIFUR</span>
+                    <span className="font-sans tracking-tight">
+                        SAIFUR
+                    </span>
                 </Link>
 
-                {/* Desktop navigation */}
+                {/* Desktop Navigation */}
                 <div className="hidden items-center gap-7 md:flex">
                     {navLinks.map((link) => (
                         <Link
@@ -55,38 +57,50 @@ export default function Navbar() {
                             {link.label}
                         </Link>
                     ))}
+                </div>
 
-                    {/* Resume */}
+                {/* Right Actions */}
+                <div className="flex items-center gap-3">
+
+                    {/* Desktop Resume */}
                     <a
                         href="/resume.pdf"
                         download="Saifur_Rahman_Mazumdar_CV.pdf"
-                        className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-4 py-2 text-sm font-semibold text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white"
+                        className="hidden items-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-4 py-2 text-sm font-semibold text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white md:inline-flex"
                     >
                         Resume
                         <FiDownload size={15} />
                     </a>
-                </div>
 
-                {/* Right actions */}
-                <div className="flex items-center gap-3">
+                    {/* Theme Toggle */}
                     <ThemeToggle />
 
-                    {/* Mobile menu button */}
+                    {/* Mobile Menu Button */}
                     <button
                         onClick={() => setMenuOpen(!menuOpen)}
-                        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+                        aria-label={
+                            menuOpen
+                                ? "Close navigation"
+                                : "Open navigation"
+                        }
                         aria-expanded={menuOpen}
+                        aria-controls="mobile-navigation"
                         className="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent md:hidden"
                     >
-                        {menuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+                        {menuOpen ? (
+                            <FiX size={20} />
+                        ) : (
+                            <FiMenu size={20} />
+                        )}
                     </button>
                 </div>
             </nav>
 
-            {/* Mobile menu */}
+            {/* Mobile Navigation */}
             <AnimatePresence>
                 {menuOpen && (
                     <motion.div
+                        id="mobile-navigation"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
@@ -95,6 +109,7 @@ export default function Navbar() {
                     >
                         <div className="mx-auto flex max-w-7xl flex-col px-5 py-5">
 
+                            {/* Mobile Navigation Links */}
                             {navLinks.map((link, index) => (
                                 <motion.div
                                     key={link.href}
@@ -113,7 +128,7 @@ export default function Navbar() {
                                 </motion.div>
                             ))}
 
-                            {/* Mobile Resume */}
+                            {/* Mobile Resume Button */}
                             <a
                                 href="/resume.pdf"
                                 download="Saifur_Rahman_Mazumdar_CV.pdf"
